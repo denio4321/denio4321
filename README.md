@@ -8,48 +8,28 @@ to hook into it, and turn that into something other developers can build on.
 
 ---
 
-### Habbui
+### Featured: Habbui
 
 **[Habbui](https://github.com/denio4321/habbui)** · [habbui.deniolabs.dev](https://habbui.deniolabs.dev)
 
-An SDK for building extensions for the new Habbo HTML5 client. The client is the old AIR client transpiled to
-JavaScript and rendered with Pixi v8, and Habbui runs inside it:
-
-- **Packets.** Reads and edits traffic before the client's RC4 encryption and before incoming messages are parsed.
-  Same API as G-Node (`Extension`, `HPacket`, `HMessage`), so existing G-Earth extensions port by changing the import.
-  The packet log uses the G-Earth format, with the exact structure the client reads instead of a guess.
-- **Room.** Lists the furni and avatars being drawn and attaches Pixi graphics, images, HTML or panels to them. They
-  follow the camera and the zoom.
-- **UI.** Draggable, resizable panels and labels pinned to objects, on top of any Pixi v8 app.
-- **Studio.** A Chrome extension in the spirit of G-Earth (packet logger, injector, room inspector) where modules are
-  turned on and off at runtime and clean up after themselves.
-
-The client's internal names are obfuscated and change with every build, so Habbui never depends on them. It finds
-what it needs through the public names that survive and by reading the shape of the client's own code.
+An SDK for building extensions for the new Habbo HTML5 client, running inside the client itself. It reads and edits
+packets before encryption with the same API as G-Node, attaches graphics, HTML or panels to the furni and avatars being
+drawn in the room, and puts UI on top of any Pixi v8 app. It comes with Habbui Studio, a Chrome extension in the spirit
+of G-Earth.
 
 ---
 
 ### Stack
 
-**Habbui**
-
 | | |
 | --- | --- |
-| Language | TypeScript, no runtime dependencies |
-| Rendering | Pixi v8 (WebGL / WebGPU), Shadow DOM for the HTML layer |
-| Build | esbuild (ESM with subpath exports + IIFE build), `tsc` for types |
-| Tests | `node:test` |
-| Distribution | npm, Chrome extension (Manifest V3, `MAIN` world), userscripts |
-| Infra | GitHub Actions (CI and Pages), GitHub Pages, Cloudflare DNS |
-
-**Everything else**
-
-| | |
-| --- | --- |
-| Languages | TypeScript / JavaScript, Rust, Python, C#, Java, ActionScript |
-| Habbo | G-Earth and its extension APIs (G-Node, G-Python), Flash/AIR and HTML5 clients, Habbo protocol |
-| Apps | Node.js services and bots, .NET desktop launchers, browser extensions |
-| Infra | Cloudflare (DNS, R2), GitHub Actions |
+| **Languages** | TypeScript / JavaScript, Rust, Python, C#, Java, ActionScript |
+| **Habbo** | G-Earth and its extension APIs (G-Node, G-Python), the Flash/AIR and HTML5 clients, the Habbo protocol, packet analysis and client reverse engineering |
+| **Web & browser** | Node.js, Pixi, Chrome extensions (Manifest V3), userscripts |
+| **Desktop** | .NET launchers |
+| **Bots & services** | Node.js bots and APIs, Discord bots |
+| **Tooling** | esbuild, GitHub Actions, npm |
+| **Infra** | Cloudflare (DNS, R2), GitHub Pages |
 
 ---
 
