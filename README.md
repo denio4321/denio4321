@@ -10,7 +10,7 @@ to hook into it, and turn that into something other developers can build on.
 
 ### Featured: Habbui
 
-**[Habbui](https://github.com/denio4321/habbui)** · [habbui.deniolabs.dev](https://habbui.deniolabs.dev)
+**[Habbui](https://github.com/denio4321/habbui)** · [habbui.deniolabs.dev](https://habbui.deniolabs.dev) · [npm](https://www.npmjs.com/package/habbui)
 
 An SDK for building extensions for the new Habbo HTML5 client, running inside the client itself. It reads and edits
 packets before encryption with the same API as G-Node, attaches graphics, HTML or panels to the furni and avatars being
